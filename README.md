@@ -1,0 +1,99 @@
+# RouteDNA
+
+RouteDNA asks whether a wide receiver's Combine route-movement traits — braking, speed retention, curvature, and reacceleration — predict the same receiver's NFL route-family movement and performance, above the usual Combine measurements.
+
+This repository is the Phase 0 and Phase 1 foundation: a local Python package, read-only ingestion, an observed data dictionary, a wide-receiver feasibility audit, tested movement primitives, and one interactive Combine trajectory plot. It does not train a model.
+
+The competition is the [NFL Big Data Bowl 2027](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027). Official column names are whatever is in your local CSVs. `config/column_mappings.yaml` is a checklist the profiler re-reads; it is not a license to invent fields.
+
+## Setup
+
+From the repository root, with [uv](https://docs.astral.sh/uv/) installed:
+
+```bash
+uv sync
+```
+
+Without uv:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+```
+
+Commands below use `uv run`. In the venv, drop that prefix.
+
+## Get the data
+
+The Kaggle CLI was not installed in the environment where this project was set up, so there is no download command here. Install and authenticate the CLI yourself if you want it; do not put a token in the repo.
+
+1. Open https://www.kaggle.com/competitions/nfl-big-data-bowl-2027, join, and accept the rules.
+2. On the Data tab, download the nine CSVs:
+   - `players.csv`
+   - `combine_results.csv`
+   - `combine_tracking.csv`
+   - `player_play.csv`
+   - `games.csv`
+   - `player_career_successes.csv`
+   - `game_tracking_2023.csv`
+   - `game_tracking_2024.csv`
+   - `game_tracking_2025.csv`
+3. Put them in `data/raw/`. Do not rename them and do not edit them. The loaders only read.
+4. Optional: set `ROUTEDNA_DATA_DIR` to another directory that contains `raw/`, `interim/`, `processed/`, and `metadata/`. A relative path is resolved from the repo root. See `.env.example` and `config/paths.yaml`.
+
+Missing files do not crash discovery. The dictionary lists them as missing, and the receiver audit writes a blocked memo instead of inventing counts. A plot falls back to a figure titled `SYNTHETIC - NOT COMPETITION DATA` only when `combine_tracking.csv` itself is absent.
+
+## Commands
+
+Run these from the repository root, in this order.
+
+```bash
+uv sync
+uv run python scripts/check_tracked_data.py
+uv run python scripts/profile_data.py --full
+uv run python scripts/wr_audit.py
+uv run python scripts/visualize_attempt.py
+uv run python scripts/convert_to_parquet.py
+uv run pytest
+uv run ruff check src tests scripts
+```
+
+`--quick` profiles the smaller files in full and samples the first 200,000 rows of each game-tracking file. Use it while iterating. The dictionary you keep should come from `--full`.
+
+Useful plot options:
+
+```bash
+uv run python scripts/visualize_attempt.py --drill-name DAGGER_ROUTE_LEFT
+uv run python scripts/visualize_attempt.py --nfl-id NFL_ID --drill-name DAGGER_ROUTE_LEFT --attempt ATTEMPT
+uv run python scripts/visualize_attempt.py --synthetic
+```
+
+The default attempt is deterministic: the lowest `nfl_id` among wide receivers on that drill, then the lowest attempt and `event_id`. Open `outputs/figures/combine_attempt.html` in a browser. The HTML is gitignored because it contains coordinates.
+
+`convert_to_parquet.py` writes `data/processed/*.parquet`. Game-tracking Parquet files add `tracking_season` from the file name. That column is not in the CSV.
+
+## What the scripts write
+
+| Command | Output |
+| --- | --- |
+| `profile_data.py` | `docs/data_dictionary.md`, `docs/data_quality.md`, `data/metadata/schema_profile.json`, `outputs/reports/data_audit.json` |
+| `wr_audit.py` | `outputs/reports/wr_feasibility.md`, `outputs/reports/wr_feasibility.json`, `docs/next_steps.md` |
+| `visualize_attempt.py` | `outputs/figures/combine_attempt.html` or `synthetic_attempt.html` |
+
+`docs/data_dictionary_template.md` is the original unverified checklist. The generated dictionary replaces it as the working description of this download.
+
+Notebooks `notebooks/01_data_inventory.ipynb` and `notebooks/02_wr_drill_and_outcome_eda.ipynb` call the same inventory and figure helpers. The scripts above are the entry points that refresh the reports. A notebook cell does not rerun the full profile unless you remove the guard.
+
+## Tests
+
+`pytest` uses synthetic fixtures and does not read the game-tracking files. One test compares local headers to `config/column_mappings.yaml` when `data/raw/` is populated. Kinematics tests cover straight, accelerating, braking, turning, repeated-timestamp, and smoothed paths.
+
+## What is not in this phase
+
+No route-phase segmentation, no held-out model, no neural net, and no dashboard. The evaluation rules for a later model are in `docs/research_plan.md`. The feasibility decision from the current download is in `docs/next_steps.md` after you run the audit.
+
+## What must stay out of git
+
+Raw CSVs, Parquet, archives, `.env`, `kaggle.json`, and trajectory HTML. Aggregate markdown and JSON reports are safe to keep because they do not contain names, birth dates, play text, or coordinates. `python scripts/check_tracked_data.py` checks `git ls-files`.

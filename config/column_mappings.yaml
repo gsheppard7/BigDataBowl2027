@@ -1,0 +1,248 @@
+# Column checklist confirmed from the local competition CSVs on 2026-11-22.
+# The profiler re-reads every header. A name in this file is not a substitute
+# for that check. Missing names mark the related join UNVERIFIED. Extra names
+# are kept and reported. Units below are inferred from NFL tracking practice
+# and observed ranges, not from a copied official data page.
+
+version: 1
+null_token: "NA"
+confirmed_from: local_csv_headers
+
+joins:
+  - name: players_to_combine_results
+    left: players.csv
+    right: combine_results.csv
+    keys: [nfl_id]
+    relationship: one_to_one
+    note: Prospect key. Both sides should be unique.
+  - name: players_to_combine_tracking
+    left: players.csv
+    right: combine_tracking.csv
+    keys: [nfl_id]
+    relationship: one_to_many
+    right_filter: {column: entity_type, equals: PLAYER}
+    note: Athlete frames only. BALL rows reuse nfl_id.
+  - name: players_to_player_play
+    left: players.csv
+    right: player_play.csv
+    keys: [nfl_id]
+    relationship: one_to_many
+    note: A prospect can have many plays, or none.
+  - name: players_to_career
+    left: players.csv
+    right: player_career_successes.csv
+    keys: [nfl_id]
+    relationship: one_to_one
+    note: Career exposure context, not a Combine feature.
+  - name: games_to_player_play
+    left: games.csv
+    right: player_play.csv
+    keys: [game_id]
+    relationship: one_to_many
+    note: Use season_type to separate regular season from preseason and postseason.
+  - name: player_play_to_game_tracking_2023
+    left: player_play.csv
+    right: game_tracking_2023.csv
+    keys: [game_id, play_id, nfl_id]
+    relationship: one_to_many
+    note: Tracking grain adds time. Many player-play rows may have no 2023 frames.
+  - name: player_play_to_game_tracking_2024
+    left: player_play.csv
+    right: game_tracking_2024.csv
+    keys: [game_id, play_id, nfl_id]
+    relationship: one_to_many
+    note: Tracking grain adds time.
+  - name: player_play_to_game_tracking_2025
+    left: player_play.csv
+    right: game_tracking_2025.csv
+    keys: [game_id, play_id, nfl_id]
+    relationship: one_to_many
+    note: Tracking grain adds time.
+
+files:
+  players.csv:
+    description: One row per prospect in the competition cohort.
+    grain_candidates:
+      - {name: prospect, keys: [nfl_id]}
+    columns:
+      nfl_id: {role: key, semantic: player_id, units: identifier, unit_confidence: observed, cardinality: exact, provenance: inferred, format: integer, description: Prospect identifier shared across the competition tables.}
+      display_name: {role: context, semantic: player_name, units: text, unit_confidence: observed, cardinality: skip, suppress_values: true, provenance: inferred, description: Prospect name. Do not copy values into docs or commits.}
+      draft_year: {role: filter, semantic: draft_year, units: year, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, format: integer, description: Draft cohort year. This is not the NFL game season.}
+      nfl_position: {role: filter, semantic: position, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: NFL position abbreviation. The WR cohort is nfl_position == WR. This is finer than combine_position.}
+      birth_date: {role: context, semantic: birth_date, units: date, unit_confidence: observed, cardinality: skip, suppress_values: true, provenance: inferred, format: iso8601-date, description: Birth date. Do not copy values into docs.}
+      college_name: {role: context, semantic: college, units: text, unit_confidence: observed, cardinality: skip, suppress_values: true, provenance: inferred, description: College name. Suppressed from generated docs.}
+      college_conference: {role: context, semantic: college_conference, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: College conference.}
+      draft_round: {role: context, semantic: draft_round, units: count, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, quality_note: Post-draft information. Use only as a separate comparator, never as a Combine feature., description: Draft round. Null for undrafted prospects.}
+      draft_pick_within_round: {role: context, semantic: draft_pick_within_round, units: count, unit_confidence: observed, cardinality: exact, provenance: inferred, quality_note: Post-draft information. Use only as a separate comparator., description: Pick number inside the draft round.}
+      draft_overall_pick: {role: context, semantic: draft_overall_pick, units: count, unit_confidence: observed, cardinality: exact, provenance: inferred, quality_note: Post-draft information. Use only as a separate comparator., description: Overall draft pick.}
+
+  combine_results.csv:
+    description: One row per prospect of official Combine measurements and Next Gen Stats scores.
+    grain_candidates:
+      - {name: prospect, keys: [nfl_id]}
+    columns:
+      draft_year: {role: filter, semantic: draft_year, units: year, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Combine cohort year.}
+      nfl_id: {role: key, semantic: player_id, units: identifier, unit_confidence: observed, cardinality: exact, provenance: inferred, format: integer, description: Prospect identifier.}
+      combine_position: {role: filter, semantic: combine_position, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Coarse Combine group such as WR, TE, DB, OL, or DL. Not the same encoding as nfl_position.}
+      combine_height: {role: feature, semantic: height, units: inches, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Combine height. Inches are inferred from values near 70-80.}
+      combine_weight: {role: feature, semantic: weight, units: pounds, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Combine weight. Pounds are inferred from values near 180-320.}
+      hand_size: {role: feature, semantic: hand_size, units: inches, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Hand size. Inches are inferred.}
+      arm_length: {role: feature, semantic: arm_length, units: inches, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Arm length. Inches are inferred.}
+      wing_span: {role: feature, semantic: wingspan, units: inches, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Wingspan. Inches are inferred.}
+      ten_yd_split: {role: feature, semantic: ten_yard_split, units: seconds, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Ten-yard split. Seconds are inferred.}
+      forty: {role: feature, semantic: forty_yard_dash, units: seconds, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Forty-yard dash. Seconds are inferred. A conventional baseline, not a route trait.}
+      vertical: {role: feature, semantic: vertical_jump, units: inches, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Vertical jump. Inches are inferred.}
+      broad_jump: {role: feature, semantic: broad_jump, units: inches, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Broad jump. Inches are inferred from values near 100-140.}
+      three_cone: {role: feature, semantic: three_cone, units: seconds, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Three-cone drill time. Often missing. Seconds are inferred.}
+      short_shuttle: {role: feature, semantic: short_shuttle, units: seconds, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Short shuttle time. Often missing. Seconds are inferred.}
+      bench_reps: {role: feature, semantic: bench_press, units: count, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Bench-press repetitions. Often missing.}
+      ngs_athleticism_score: {role: context, semantic: ngs_athleticism, units: score, unit_confidence: unverified, cardinality: sample_if_large, provenance: unverified, description: Next Gen Stats athleticism score. The scale is unverified.}
+      ngs_college_production_score: {role: context, semantic: ngs_production, units: score, unit_confidence: unverified, cardinality: sample_if_large, provenance: unverified, quality_note: College production is not a pre-draft athletic measurement. Keep it out of a Combine-only feature set., description: Next Gen Stats college production score.}
+      ngs_final_score: {role: context, semantic: ngs_final, units: score, unit_confidence: unverified, cardinality: sample_if_large, provenance: unverified, quality_note: Composite score. Do not treat it as a pure Combine measurement., description: Next Gen Stats final score. Scale unverified.}
+
+  combine_tracking.csv:
+    description: Combine drill tracking. One row is an entity at a timestamp inside a drill attempt. PLAYER and BALL both appear.
+    grain_candidates:
+      - {name: without_entity, keys: [nfl_id, drill_name, attempt, time]}
+      - {name: with_entity, keys: [entity_type, nfl_id, drill_name, attempt, time]}
+      - {name: with_event, keys: [entity_type, nfl_id, drill_name, event_id, time]}
+    columns:
+      draft_year: {role: filter, semantic: draft_year, units: year, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Combine cohort year of the drill.}
+      event_id: {role: key, semantic: attempt_session, units: identifier, unit_confidence: inferred, cardinality: exact, provenance: inferred, description: Session identifier for a drill recording. Attempt numbers alone are not a dense rep index.}
+      nfl_id: {role: key, semantic: player_id, units: identifier, unit_confidence: observed, cardinality: exact, provenance: inferred, format: integer, description: Prospect identifier. BALL rows reuse an athlete id, so entity_type belongs in the grain.}
+      entity_type: {role: filter, semantic: entity_type, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, quality_note: Filter to PLAYER before studying athletes. BALL rows are not people., description: PLAYER or BALL.}
+      time: {role: key, semantic: timestamp, units: timestamp, unit_confidence: observed, cardinality: sample_if_large, format: iso8601, provenance: inferred, description: Sample timestamp. Frame rate has to be measured from these timestamps.}
+      drill_type: {role: filter, semantic: drill_type, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Drill family label, such as SKILL_DRILLS_WR or FORTY_YARD_DASH.}
+      drill_name: {role: filter, semantic: drill_name, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, quality_note: Similar names are not aliases until config/drill_aliases.yaml says so., description: Specific drill name. Labels can drift across years.}
+      attempt: {role: key, semantic: attempt, units: count, unit_confidence: inferred, cardinality: exact, vocabulary: true, provenance: inferred, description: Attempt label. Do not assume it starts at 1 for every prospect.}
+      x: {role: feature, semantic: x, units: yards, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, description: Recorded x coordinate. Yards are inferred. The Combine frame is not yet normalized to a common drill origin.}
+      y: {role: feature, semantic: y, units: yards, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, description: Recorded y coordinate. Yards are inferred.}
+      s: {role: feature, semantic: speed, units: yards/s, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, quality_note: Published speed. Compare with a derivative of x/y before relying on it., description: Published speed.}
+      a: {role: feature, semantic: acceleration, units: yards/s^2, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, quality_note: Published acceleration. Compare with a derivative of x/y before treating it as braking., description: Published acceleration.}
+      dis: {role: feature, semantic: step_distance, units: yards, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, quality_note: Published step distance. Do not sum it as a verified path length until it is compared with x/y., description: Published distance increment for the sample. Not a cumulative path.}
+      dir: {role: feature, semantic: direction, units: degrees, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, quality_note: Direction of motion. Not body orientation. This file has no o column., description: Direction of movement.}
+
+  games.csv:
+    description: One row per game.
+    grain_candidates:
+      - {name: game, keys: [game_id]}
+    columns:
+      game_id: {role: key, semantic: game_id, units: identifier, unit_confidence: observed, cardinality: exact, provenance: inferred, format: integer, description: Game identifier.}
+      game_key: {role: key, semantic: game_key, units: identifier, unit_confidence: observed, cardinality: exact, provenance: inferred, description: Alternate game key. Joins in this phase use game_id.}
+      season: {role: filter, semantic: season, units: year, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: NFL season of the game. Distinct from a prospect draft_year.}
+      season_type: {role: filter, semantic: season_type, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: REG, PRE, or POST. Regular season is REG.}
+      week: {role: filter, semantic: week, units: count, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Week number within the season type.}
+      home_team_abbr: {role: context, semantic: home_team, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Home team abbreviation.}
+      visitor_team_abbr: {role: context, semantic: visitor_team, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Visiting team abbreviation.}
+
+  player_career_successes.csv:
+    description: One row per prospect of career exposure and honors. Context, not a fair single-season performance label.
+    grain_candidates:
+      - {name: prospect, keys: [nfl_id]}
+    columns:
+      nfl_id: {role: key, semantic: player_id, units: identifier, unit_confidence: observed, cardinality: exact, provenance: inferred, description: Prospect identifier.}
+      career_offensive_snaps: {role: context, semantic: offensive_snaps, units: count, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Career offensive snaps. Exposure, and shorter for later draft classes.}
+      career_defensive_snaps: {role: context, semantic: defensive_snaps, units: count, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Career defensive snaps.}
+      career_special_teams_snaps: {role: context, semantic: special_teams_snaps, units: count, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Career special-teams snaps.}
+      career_games_active: {role: context, semantic: games_active, units: count, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Career games active.}
+      career_games_started: {role: context, semantic: games_started, units: count, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Career games started.}
+      ap_all_pro_1st_team: {role: context, semantic: all_pro_1, units: count, unit_confidence: inferred, cardinality: exact, vocabulary: true, provenance: inferred, description: Associated Press first-team All-Pro selections.}
+      ap_all_pro_2nd_team: {role: context, semantic: all_pro_2, units: count, unit_confidence: inferred, cardinality: exact, vocabulary: true, provenance: inferred, description: Associated Press second-team All-Pro selections.}
+      pro_bowl_original_ballot: {role: context, semantic: pro_bowl, units: count, unit_confidence: inferred, cardinality: exact, vocabulary: true, provenance: inferred, description: Pro Bowl original-ballot selections.}
+
+  player_play.csv:
+    description: One row per prospect on a play. Route labels and separation live here, not on every tracking frame. play_description contains quoted line breaks.
+    grain_candidates:
+      - {name: player_play, keys: [game_id, play_id, nfl_id]}
+    columns:
+      game_id: {role: key, semantic: game_id, units: identifier, unit_confidence: observed, cardinality: exact, provenance: inferred, description: Game identifier.}
+      play_id: {role: key, semantic: play_id, units: identifier, unit_confidence: observed, cardinality: exact, provenance: inferred, description: Play identifier within the game.}
+      team_abbr: {role: context, semantic: team, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Prospect team abbreviation on the play.}
+      nfl_id: {role: key, semantic: player_id, units: identifier, unit_confidence: observed, cardinality: exact, provenance: inferred, description: Prospect identifier.}
+      lined_up_position: {role: filter, semantic: lined_up_position, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Alignment on the play, such as WR or SLOT_WR. Not the same field as nfl_position.}
+      play_description: {role: ignore-pending-review, semantic: play_text, units: text, unit_confidence: observed, cardinality: skip, suppress_values: true, provenance: inferred, quality_note: Free text with embedded line breaks. Do not copy values into docs. A raw line count will not match the parsed row count., description: Play description.}
+      quarter: {role: filter, semantic: quarter, units: count, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Quarter.}
+      down: {role: filter, semantic: down, units: count, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Down.}
+      yards_to_go: {role: context, semantic: distance, units: yards, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Distance to go.}
+      possession_team: {role: context, semantic: possession_team, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Team with possession.}
+      yardline_side: {role: context, semantic: yardline_side, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Side of the field for the yard line.}
+      yardline_number: {role: context, semantic: yardline, units: yards, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Yard line number.}
+      game_clock: {role: context, semantic: game_clock, units: clock, unit_confidence: inferred, cardinality: sample_if_large, format: mm:ss, provenance: inferred, description: Game clock.}
+      pre_snap_home_score: {role: context, semantic: home_score, units: points, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Home score before the snap.}
+      pre_snap_visitor_score: {role: context, semantic: visitor_score, units: points, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Visitor score before the snap.}
+      play_direction: {role: context, semantic: play_direction, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, quality_note: Needed later to face NFL routes the same way. Not applied in this phase., description: Direction of the offense, left or right.}
+      pre_snap_home_team_win_probability: {role: context, semantic: home_wp, units: probability, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Home pre-snap win probability.}
+      pre_snap_visitor_team_win_probability: {role: context, semantic: visitor_wp, units: probability, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Visitor pre-snap win probability.}
+      home_team_win_probability_added: {role: context, semantic: home_wpa, units: probability, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Home win probability added.}
+      visitor_team_win_probility_added: {role: context, semantic: visitor_wpa, units: probability, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, quality_note: The header spells probability as probility. Do not rename the source column., description: Visitor win probability added, with the spelling used in the file.}
+      expected_points_added: {role: context, semantic: epa, units: points, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Expected points added on the play.}
+      expected_points: {role: context, semantic: ep, units: points, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Expected points before the play.}
+      offense_formation: {role: context, semantic: formation, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Offensive formation.}
+      receiver_alignment: {role: context, semantic: receiver_alignment, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Receiver alignment, such as 3x1.}
+      pass_result: {role: context, semantic: pass_result, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Pass result code.}
+      pass_length: {role: context, semantic: pass_length, units: yards, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Pass length. Yards are inferred.}
+      play_nullified_by_penalty: {role: filter, semantic: penalty_nullified, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Whether a penalty nullified the play. Values are not dropped in the Phase 1 audit.}
+      penalty_yards: {role: context, semantic: penalty_yards, units: yards, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Penalty yards.}
+      pre_penalty_yards_gained: {role: context, semantic: pre_penalty_yards, units: yards, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Yards gained before a penalty.}
+      yards_gained: {role: context, semantic: yards_gained, units: yards, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Play yards gained.}
+      team_coverage_man_zone: {role: context, semantic: man_zone, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Man or zone coverage label.}
+      team_coverage_type: {role: context, semantic: coverage_type, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Coverage type, such as COVER_1_MAN.}
+      in_motion_at_ball_snap: {role: context, semantic: motion, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Whether the prospect was in motion at the snap.}
+      target: {role: target, semantic: targeted, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Whether the prospect was the target. Separation is also populated on some non-targets.}
+      rec_yards: {role: target, semantic: receiving_yards, units: yards, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Receiving yards.}
+      rush_yards: {role: context, semantic: rushing_yards, units: yards, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Rushing yards.}
+      yards_after_catch: {role: target, semantic: yac, units: yards, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Yards after the catch.}
+      fumble: {role: context, semantic: fumble, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Fumble indicator.}
+      fumble_lost: {role: context, semantic: fumble_lost, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Fumble lost indicator.}
+      route_ran: {role: target, semantic: route, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Route label. Families are taken from values that actually appear. Similar names are not merged.}
+      separation_at_pass_forward: {role: target, semantic: separation, units: yards, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, quality_note: Candidate football outcome. Yards are inferred. Do not recompute it from partial tracking., description: Separation at the forward pass.}
+      cushion: {role: context, semantic: cushion, units: yards, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Cushion. Yards are inferred.}
+      expected_yards_after_catch: {role: context, semantic: eyac, units: yards, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Expected yards after the catch.}
+      dropback_duration: {role: context, semantic: dropback, units: seconds, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Dropback duration.}
+      extended_sack_allowed: {role: context, semantic: extended_sack, units: flag, unit_confidence: inferred, cardinality: exact, vocabulary: true, provenance: inferred, description: Extended sack allowed. Mostly an offensive-line field.}
+      pass_rushers_encountered: {role: context, semantic: rushers_encountered, units: count, unit_confidence: inferred, cardinality: exact, vocabulary: true, provenance: inferred, description: Pass rushers encountered.}
+      peak_pressure_probability_allowed: {role: context, semantic: pressure_probability, units: probability, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Peak pressure probability allowed.}
+      pressure_allowed: {role: context, semantic: pressure_allowed, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Pressure allowed.}
+      sack_allowed: {role: context, semantic: sack_allowed, units: flag, unit_confidence: inferred, cardinality: exact, vocabulary: true, provenance: inferred, description: Sack allowed.}
+      time_to_pressure_allowed: {role: context, semantic: time_to_pressure_allowed, units: seconds, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Time to pressure allowed.}
+      quick_pressure: {role: context, semantic: quick_pressure, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Quick pressure.}
+      unblocked_pressure: {role: context, semantic: unblocked_pressure, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Unblocked pressure.}
+      blitzing: {role: context, semantic: blitz, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Whether the prospect blitzed.}
+      player_get_off: {role: context, semantic: get_off, units: seconds, unit_confidence: unverified, cardinality: sample_if_large, provenance: unverified, description: Get-off time. Units are unverified. Not a receiver route feature.}
+      sack: {role: context, semantic: sack, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Sack indicator.}
+      tackle: {role: context, semantic: tackle, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Tackle indicator.}
+      assist: {role: context, semantic: assist, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Assist indicator.}
+      caused_forced_fumble: {role: context, semantic: forced_fumble, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Forced fumble indicator.}
+      recovered_fumble: {role: context, semantic: recovered_fumble, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Recovered fumble indicator.}
+      tackle_for_loss: {role: context, semantic: tfl, units: flag, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Tackle for loss indicator.}
+      time_to_pressure: {role: context, semantic: time_to_pressure, units: seconds, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Time to pressure.}
+      time_to_qb_hurry: {role: context, semantic: time_to_hurry, units: seconds, unit_confidence: inferred, cardinality: sample_if_large, provenance: inferred, description: Time to quarterback hurry.}
+      coverage_assignment: {role: context, semantic: coverage_assignment, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Coverage assignment. Relevant to defensive prospects.}
+      coverage_assignment_at_snap: {role: context, semantic: coverage_assignment_snap, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Coverage assignment at the snap.}
+
+  game_tracking_2023.csv: &game_tracking
+    description: In-game tracking for one season. One row is a prospect at a timestamp on a play. Parquet copies add a derived tracking_season from the file name. That column is not in the CSV. The file does not include a frame id.
+    tracking_season: 2023
+    grain_candidates:
+      - {name: player_frame, keys: [game_id, play_id, nfl_id, time]}
+    columns:
+      game_id: {role: key, semantic: game_id, units: identifier, unit_confidence: observed, cardinality: exact, provenance: inferred, description: Game identifier.}
+      play_id: {role: key, semantic: play_id, units: identifier, unit_confidence: observed, cardinality: exact, provenance: inferred, description: Play identifier.}
+      nfl_id: {role: key, semantic: player_id, units: identifier, unit_confidence: observed, cardinality: exact, provenance: inferred, description: Prospect identifier. Do not assume every defender is in this file.}
+      time: {role: key, semantic: timestamp, units: timestamp, unit_confidence: observed, cardinality: sample_if_large, format: iso8601, provenance: inferred, description: Sample timestamp.}
+      x: {role: feature, semantic: x, units: yards, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, description: Recorded x. Yards are inferred. Facing plays the same direction is future work.}
+      y: {role: feature, semantic: y, units: yards, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, description: Recorded y. Yards are inferred.}
+      s: {role: feature, semantic: speed, units: yards/s, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, quality_note: Published speed. Compare with a derivative of x/y., description: Published speed.}
+      a: {role: feature, semantic: acceleration, units: yards/s^2, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, quality_note: Published acceleration. Compare with a derivative of x/y., description: Published acceleration.}
+      dis: {role: feature, semantic: step_distance, units: yards, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, quality_note: Published step distance. Do not treat it as cumulative path length., description: Published distance increment.}
+      o: {role: feature, semantic: orientation, units: degrees, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, quality_note: Body orientation. Not the same measurement as dir., description: Body orientation.}
+      dir: {role: feature, semantic: direction, units: degrees, unit_confidence: inferred, cardinality: sample_if_large, range: true, provenance: inferred, quality_note: Direction of motion. Not body orientation., description: Direction of movement.}
+      event: {role: context, semantic: event, units: category, unit_confidence: observed, cardinality: exact, vocabulary: true, provenance: inferred, description: Event tag on a frame, such as ball_snap or pass_forward. Most frames are null.}
+
+  game_tracking_2024.csv:
+    <<: *game_tracking
+    tracking_season: 2024
+
+  game_tracking_2025.csv:
+    <<: *game_tracking
+    tracking_season: 2025

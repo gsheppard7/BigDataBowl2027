@@ -1,0 +1,4 @@
+# Directory that contains raw/, interim/, processed/, and metadata/.
+# Relative paths are resolved from the repository root.
+# Override with the ROUTEDNA_DATA_DIR environment variable.
+data_dir: data

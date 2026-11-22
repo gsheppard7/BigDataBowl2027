@@ -1,0 +1,444 @@
+{
+  "generated_at": "2026-11-22T06:06:41Z",
+  "mode": "full",
+  "data_dir": "data",
+  "files": [
+    {
+      "name": "players.csv",
+      "present": true,
+      "size_bytes": 47301,
+      "rows": 510,
+      "stat_scope": "exact",
+      "n_columns": 10,
+      "parser": "polars",
+      "embedded_breaks": false,
+      "selected_grain": "prospect",
+      "grain_status": "verified_unique",
+      "error": null
+    },
+    {
+      "name": "combine_results.csv",
+      "present": true,
+      "size_bytes": 41020,
+      "rows": 510,
+      "stat_scope": "exact",
+      "n_columns": 18,
+      "parser": "polars",
+      "embedded_breaks": false,
+      "selected_grain": "prospect",
+      "grain_status": "verified_unique",
+      "error": null
+    },
+    {
+      "name": "combine_tracking.csv",
+      "present": true,
+      "size_bytes": 83788174,
+      "rows": 463189,
+      "stat_scope": "exact",
+      "n_columns": 14,
+      "parser": "polars",
+      "embedded_breaks": false,
+      "selected_grain": "with_entity",
+      "grain_status": "verified_unique",
+      "error": null
+    },
+    {
+      "name": "player_play.csv",
+      "present": true,
+      "size_bytes": 146879042,
+      "rows": 314197,
+      "stat_scope": "exact",
+      "n_columns": 64,
+      "parser": "polars",
+      "embedded_breaks": true,
+      "selected_grain": "player_play",
+      "grain_status": "verified_unique",
+      "error": null
+    },
+    {
+      "name": "games.csv",
+      "present": true,
+      "size_bytes": 43174,
+      "rows": 1002,
+      "stat_scope": "exact",
+      "n_columns": 7,
+      "parser": "polars",
+      "embedded_breaks": false,
+      "selected_grain": "game",
+      "grain_status": "verified_unique",
+      "error": null
+    },
+    {
+      "name": "player_career_successes.csv",
+      "present": true,
+      "size_bytes": 13801,
+      "rows": 510,
+      "stat_scope": "exact",
+      "n_columns": 9,
+      "parser": "polars",
+      "embedded_breaks": false,
+      "selected_grain": "prospect",
+      "grain_status": "verified_unique",
+      "error": null
+    },
+    {
+      "name": "game_tracking_2023.csv",
+      "present": true,
+      "size_bytes": 335463637,
+      "rows": 3665443,
+      "stat_scope": "exact",
+      "n_columns": 12,
+      "parser": "polars",
+      "embedded_breaks": false,
+      "selected_grain": "player_frame",
+      "grain_status": "verified_unique",
+      "error": null
+    },
+    {
+      "name": "game_tracking_2024.csv",
+      "present": true,
+      "size_bytes": 717952893,
+      "rows": 7827944,
+      "stat_scope": "exact",
+      "n_columns": 12,
+      "parser": "polars",
+      "embedded_breaks": false,
+      "selected_grain": "player_frame",
+      "grain_status": "verified_unique",
+      "error": null
+    },
+    {
+      "name": "game_tracking_2025.csv",
+      "present": true,
+      "size_bytes": 1022575093,
+      "rows": 11160903,
+      "stat_scope": "exact",
+      "n_columns": 12,
+      "parser": "polars",
+      "embedded_breaks": false,
+      "selected_grain": "player_frame",
+      "grain_status": "verified_unique",
+      "error": null
+    }
+  ],
+  "joins": [
+    {
+      "name": "players_to_combine_results",
+      "status": "VERIFIED",
+      "relationship": "one_to_one",
+      "keys": [
+        "nfl_id"
+      ],
+      "left_keys": 510,
+      "right_keys": 510,
+      "matched_keys": 510,
+      "unmatched_left": 0,
+      "unmatched_right": 0,
+      "left_match_rate": 1.0,
+      "season": null,
+      "season_left_keys": null,
+      "season_matched_keys": null,
+      "season_unmatched_left": null,
+      "season_left_match_rate": null,
+      "one_to_one_ok": true,
+      "reason": ""
+    },
+    {
+      "name": "players_to_combine_tracking",
+      "status": "VERIFIED",
+      "relationship": "one_to_many",
+      "keys": [
+        "nfl_id"
+      ],
+      "left_keys": 510,
+      "right_keys": 510,
+      "matched_keys": 510,
+      "unmatched_left": 0,
+      "unmatched_right": 0,
+      "left_match_rate": 1.0,
+      "season": null,
+      "season_left_keys": null,
+      "season_matched_keys": null,
+      "season_unmatched_left": null,
+      "season_left_match_rate": null,
+      "one_to_one_ok": null,
+      "reason": ""
+    },
+    {
+      "name": "players_to_player_play",
+      "status": "VERIFIED",
+      "relationship": "one_to_many",
+      "keys": [
+        "nfl_id"
+      ],
+      "left_keys": 510,
+      "right_keys": 497,
+      "matched_keys": 497,
+      "unmatched_left": 13,
+      "unmatched_right": 0,
+      "left_match_rate": 0.9745098039215686,
+      "season": null,
+      "season_left_keys": null,
+      "season_matched_keys": null,
+      "season_unmatched_left": null,
+      "season_left_match_rate": null,
+      "one_to_one_ok": null,
+      "reason": ""
+    },
+    {
+      "name": "players_to_career",
+      "status": "VERIFIED",
+      "relationship": "one_to_one",
+      "keys": [
+        "nfl_id"
+      ],
+      "left_keys": 510,
+      "right_keys": 510,
+      "matched_keys": 510,
+      "unmatched_left": 0,
+      "unmatched_right": 0,
+      "left_match_rate": 1.0,
+      "season": null,
+      "season_left_keys": null,
+      "season_matched_keys": null,
+      "season_unmatched_left": null,
+      "season_left_match_rate": null,
+      "one_to_one_ok": true,
+      "reason": ""
+    },
+    {
+      "name": "games_to_player_play",
+      "status": "VERIFIED",
+      "relationship": "one_to_many",
+      "keys": [
+        "game_id"
+      ],
+      "left_keys": 1002,
+      "right_keys": 1001,
+      "matched_keys": 1001,
+      "unmatched_left": 1,
+      "unmatched_right": 0,
+      "left_match_rate": 0.999001996007984,
+      "season": null,
+      "season_left_keys": null,
+      "season_matched_keys": null,
+      "season_unmatched_left": null,
+      "season_left_match_rate": null,
+      "one_to_one_ok": null,
+      "reason": ""
+    },
+    {
+      "name": "player_play_to_game_tracking_2023",
+      "status": "VERIFIED",
+      "relationship": "one_to_many",
+      "keys": [
+        "game_id",
+        "play_id",
+        "nfl_id"
+      ],
+      "left_keys": 314197,
+      "right_keys": 50911,
+      "matched_keys": 50462,
+      "unmatched_left": 263735,
+      "unmatched_right": 449,
+      "left_match_rate": 0.1606062438533786,
+      "season": 2023,
+      "season_left_keys": 50755,
+      "season_matched_keys": 50462,
+      "season_unmatched_left": 293,
+      "season_left_match_rate": 0.9942271697369717,
+      "one_to_one_ok": null,
+      "reason": ""
+    },
+    {
+      "name": "player_play_to_game_tracking_2024",
+      "status": "VERIFIED",
+      "relationship": "one_to_many",
+      "keys": [
+        "game_id",
+        "play_id",
+        "nfl_id"
+      ],
+      "left_keys": 314197,
+      "right_keys": 108720,
+      "matched_keys": 107863,
+      "unmatched_left": 206334,
+      "unmatched_right": 857,
+      "left_match_rate": 0.34329735802697037,
+      "season": 2024,
+      "season_left_keys": 108524,
+      "season_matched_keys": 107863,
+      "season_unmatched_left": 661,
+      "season_left_match_rate": 0.9939091813792341,
+      "one_to_one_ok": null,
+      "reason": ""
+    },
+    {
+      "name": "player_play_to_game_tracking_2025",
+      "status": "VERIFIED",
+      "relationship": "one_to_many",
+      "keys": [
+        "game_id",
+        "play_id",
+        "nfl_id"
+      ],
+      "left_keys": 314197,
+      "right_keys": 155313,
+      "matched_keys": 154122,
+      "unmatched_left": 160075,
+      "unmatched_right": 1191,
+      "left_match_rate": 0.4905266441118152,
+      "season": 2025,
+      "season_left_keys": 154918,
+      "season_matched_keys": 154122,
+      "season_unmatched_left": 796,
+      "season_left_match_rate": 0.9948617978543488,
+      "one_to_one_ok": null,
+      "reason": ""
+    }
+  ],
+  "wr_summary": {
+    "status": "partial",
+    "wr_count": 106,
+    "wr_by_draft_year": {
+      "2023": 38,
+      "2024": 31,
+      "2025": 37
+    },
+    "position_mismatches": [
+      {
+        "nfl_id": 56062,
+        "combine_position": "WR",
+        "nfl_position": "TE",
+        "draft_year": 2023
+      }
+    ],
+    "wr_in_combine_results": 106,
+    "wr_measurement_coverage": {
+      "forty": {
+        "non_null": 96,
+        "rows": 106
+      },
+      "ten_yd_split": {
+        "non_null": 96,
+        "rows": 106
+      },
+      "three_cone": {
+        "non_null": 32,
+        "rows": 106
+      },
+      "short_shuttle": {
+        "non_null": 38,
+        "rows": 106
+      },
+      "vertical": {
+        "non_null": 95,
+        "rows": 106
+      },
+      "broad_jump": {
+        "non_null": 94,
+        "rows": 106
+      },
+      "bench_reps": {
+        "non_null": 28,
+        "rows": 106
+      }
+    },
+    "wr_with_player_tracking": 106,
+    "wr_player_tracking_frames": 108403,
+    "wr_with_player_play": 105,
+    "wr_player_play_rows": 42806,
+    "wr_rows_with_route": 42806
+  },
+  "drill_alias_suggestions": [
+    {
+      "normalized_tokens": [
+        "LINE"
+      ],
+      "observed_names": [
+        "LINE",
+        "LINE_DRILL"
+      ],
+      "status": "UNVERIFIED",
+      "action": "not_applied"
+    },
+    {
+      "normalized_tokens": [
+        "OVER",
+        "SHOULDER",
+        "ADJUST"
+      ],
+      "observed_names": [
+        "OVER_SHOULDER_ADJUST",
+        "OVER_THE_SHOULDER_ADJUST"
+      ],
+      "status": "UNVERIFIED",
+      "action": "not_applied"
+    },
+    {
+      "normalized_tokens": [
+        "PASS",
+        "PRO",
+        "MIRROR"
+      ],
+      "observed_names": [
+        "PASS_PRO-MIRROR_DRILL",
+        "PASS_PRO_MIRROR_DRILL"
+      ],
+      "status": "UNVERIFIED",
+      "action": "not_applied"
+    },
+    {
+      "normalized_tokens": [
+        "SPEED",
+        "OUT",
+        "LEFT"
+      ],
+      "observed_names": [
+        "SPEED_OUT_LEFT",
+        "SPEED_OUT_ROUTE_LEFT"
+      ],
+      "status": "UNVERIFIED",
+      "action": "not_applied"
+    }
+  ],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "grain_not_unique",
+      "file": "combine_tracking.csv",
+      "message": "combine_tracking.csv grain without_entity [nfl_id, drill_name, attempt, time] is not unique (32095 extra rows)."
+    },
+    {
+      "level": "warning",
+      "code": "embedded_line_breaks",
+      "file": "player_play.csv",
+      "message": "player_play.csv has more newline bytes than parsed records. Parsed rows=314197, newline bytes=327020."
+    },
+    {
+      "level": "warning",
+      "code": "drill_alias_unverified",
+      "message": "Possible drill-name alias, not applied: LINE, LINE_DRILL."
+    },
+    {
+      "level": "warning",
+      "code": "drill_alias_unverified",
+      "message": "Possible drill-name alias, not applied: OVER_SHOULDER_ADJUST, OVER_THE_SHOULDER_ADJUST."
+    },
+    {
+      "level": "warning",
+      "code": "drill_alias_unverified",
+      "message": "Possible drill-name alias, not applied: PASS_PRO-MIRROR_DRILL, PASS_PRO_MIRROR_DRILL."
+    },
+    {
+      "level": "warning",
+      "code": "drill_alias_unverified",
+      "message": "Possible drill-name alias, not applied: SPEED_OUT_LEFT, SPEED_OUT_ROUTE_LEFT."
+    },
+    {
+      "level": "warning",
+      "code": "position_label_mismatch",
+      "message": "nfl_id 56062 is combine_position WR and nfl_position TE."
+    }
+  ]
+}

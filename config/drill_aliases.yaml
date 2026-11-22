@@ -1,0 +1,4 @@
+# Verified drill-name aliases only.
+# Leave this empty until a human confirms that two drill_name values are the same drill.
+# The profiler may suggest candidates in docs/data_quality.md. Those suggestions are not applied.
+aliases: {}
