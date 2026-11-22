@@ -1,0 +1,65 @@
+{
+  "status": "chosen",
+  "drill_name": "DAGGER_ROUTE_LEFT",
+  "reason": "DAGGER_ROUTE_LEFT is closest to regular-season POST on absolute heading change, path ratio, and speed retention.",
+  "distance_to_post": 0.3528490984803886,
+  "candidates": [
+    {
+      "drill_name": "DAGGER_ROUTE_LEFT",
+      "receivers": 106,
+      "stable_receivers": 100,
+      "stable_rate": 0.9433962264150944,
+      "eligible": true,
+      "distance_to_post": 0.3528490984803886,
+      "medians": {
+        "heading_change": 0.40183673751882365,
+        "path_ratio": 1.137004558032058,
+        "speed_retention": 1.0880804970075666
+      }
+    },
+    {
+      "drill_name": "GAUNTLET_DRILL",
+      "receivers": 106,
+      "stable_receivers": 104,
+      "stable_rate": 0.9811320754716981,
+      "eligible": true,
+      "distance_to_post": 0.39645106541591324,
+      "medians": {
+        "heading_change": 0.4625813280941005,
+        "path_ratio": 1.115344935275588,
+        "speed_retention": 0.9682375560113399
+      }
+    },
+    {
+      "drill_name": "SLANT_ROUTE_LEFT",
+      "receivers": 106,
+      "stable_receivers": 22,
+      "stable_rate": 0.20754716981132076,
+      "eligible": false,
+      "distance_to_post": 1.5069979084414573,
+      "medians": {
+        "heading_change": 0.3721762359258465,
+        "path_ratio": 1.059166876221067,
+        "speed_retention": 3.268452136964032
+      }
+    }
+  ],
+  "post_medians": {
+    "heading_change": 0.4370338281918866,
+    "path_ratio": 1.0825424526721936,
+    "speed_retention": 1.398567073116841
+  },
+  "post_receivers": 64,
+  "control_route": "GO",
+  "control_on_drill": {
+    "heading_change": 0.40183673751882365,
+    "path_ratio": 1.137004558032058,
+    "speed_retention": 1.0880804970075666
+  },
+  "control_route_medians": {
+    "heading_change": 0.43224167738882174,
+    "path_ratio": 1.0485591713041087,
+    "speed_retention": 3.5323956298297112
+  },
+  "control_receivers": 66
+}

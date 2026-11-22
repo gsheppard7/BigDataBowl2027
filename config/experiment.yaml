@@ -1,0 +1,86 @@
+# Frozen before any model is fit. Do not retune these after seeing test error.
+# Counts that motivated the POST gate are in outputs/reports/wr_feasibility.md.
+
+cohort:
+  position: WR
+  entity_type: PLAYER
+  season_type: REG
+
+routes:
+  breaking: POST
+  control: GO
+
+# These three drills tied on regular-season POST coverage. The choice script
+# picks one by break shape. Alphabetical order is not the rule.
+candidate_drills:
+  - DAGGER_ROUTE_LEFT
+  - GAUNTLET_DRILL
+  - SLANT_ROUTE_LEFT
+
+conventional_features:
+  - forty
+  - ten_yd_split
+
+movement_features:
+  - approach_speed
+  - peak_braking
+  - speed_retention
+  - heading_change
+
+segmentation:
+  # Savitzky-Golay on one trace. Odd window, polynomial order below the window.
+  smooth_window: 7
+  smooth_polyorder: 2
+  min_speed: 0.5
+  # Frames on either side of the largest heading change. Not the slowest frame.
+  break_half_window: 2
+  # Absolute heading change, in radians, required before a window counts as a break.
+  min_break_radians: 0.35
+  approach_heading_frames: 5
+  min_frames: 12
+  min_approach_frames: 4
+  min_exit_frames: 3
+
+events:
+  start: ball_snap
+  end: pass_forward
+
+# A play counts as nullified when this field is Y or TRUE. Those plays are
+# counted and then left out of the primary sample.
+penalty_column: play_nullified_by_penalty
+
+sensor_qc:
+  # A trace "disagrees" when any of these is exceeded.
+  max_speed_mae: 1.5
+  max_path_relative_error: 0.25
+  max_heading_mae_deg: 45.0
+  min_compared_frames: 5
+  # Bounded NFL sample. Combine attempts for the candidate drills are all scored.
+  nfl_plays_per_route: 200
+
+drill_choice:
+  # Share of receivers with a stable break required before a drill can be chosen.
+  min_stable_receiver_rate: 0.5
+  # Shape summaries. Heading change is the absolute turn, because field side flips the sign.
+  shape_metrics:
+    - heading_change
+    - path_ratio
+    - speed_retention
+
+model:
+  ridge_alpha: 1.0
+  n_splits: 5
+  group_column: nfl_id
+  holdout_draft_year: 2025
+  bootstrap_draws: 1000
+  seed: 22
+  min_segmented_plays: 5
+  min_separation_plays: 5
+  weight_column: n_plays
+  draft_feature: draft_round
+
+movement_targets:
+  - nfl_peak_braking
+  - nfl_speed_retention
+
+separation_target: nfl_separation

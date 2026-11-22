@@ -1,0 +1,71 @@
+{
+  "summary": {
+    "DAGGER_ROUTE_LEFT": {
+      "n_traces": 114,
+      "n_comparable": 114,
+      "n_disagree": 114,
+      "share_disagree": 1.0,
+      "share_speed_disagree": 0.0,
+      "share_path_disagree": 1.0,
+      "share_heading_disagree": 0.0,
+      "median_speed_mae": 0.05228577810616386,
+      "median_path_relative_error": 0.36450047914087225,
+      "median_heading_mae_deg": 0.5175297168651367,
+      "median_heading_mae_deg_without_conversion": 117.49612501871331
+    },
+    "GAUNTLET_DRILL": {
+      "n_traces": 198,
+      "n_comparable": 198,
+      "n_disagree": 106,
+      "share_disagree": 0.5353535353535354,
+      "share_speed_disagree": 0.0,
+      "share_path_disagree": 0.5353535353535354,
+      "share_heading_disagree": 0.0,
+      "median_speed_mae": 0.04853631133392744,
+      "median_path_relative_error": 0.25181401880676846,
+      "median_heading_mae_deg": 0.4243122122906016,
+      "median_heading_mae_deg_without_conversion": 90.34236787499998
+    },
+    "SLANT_ROUTE_LEFT": {
+      "n_traces": 109,
+      "n_comparable": 109,
+      "n_disagree": 109,
+      "share_disagree": 1.0,
+      "share_speed_disagree": 0.0,
+      "share_path_disagree": 1.0,
+      "share_heading_disagree": 0.0,
+      "median_speed_mae": 0.053333324999998606,
+      "median_path_relative_error": 0.44830585909089415,
+      "median_heading_mae_deg": 0.652281220611399,
+      "median_heading_mae_deg_without_conversion": 133.15479298635188
+    },
+    "nfl_POST": {
+      "n_traces": 198,
+      "n_comparable": 198,
+      "n_disagree": 0,
+      "share_disagree": 0.0,
+      "share_speed_disagree": 0.0,
+      "share_path_disagree": 0.0,
+      "share_heading_disagree": 0.0,
+      "median_speed_mae": 0.03345392713821127,
+      "median_path_relative_error": 0.0006779582622697258,
+      "median_heading_mae_deg": 0.3638692644558918,
+      "median_heading_mae_deg_without_conversion": 94.25990762404462
+    },
+    "nfl_GO": {
+      "n_traces": 198,
+      "n_comparable": 198,
+      "n_disagree": 0,
+      "share_disagree": 0.0,
+      "share_speed_disagree": 0.0,
+      "share_path_disagree": 0.0,
+      "share_heading_disagree": 0.0,
+      "median_speed_mae": 0.0365003774108712,
+      "median_path_relative_error": 0.0008778783687340434,
+      "median_heading_mae_deg": 0.37830865236585154,
+      "median_heading_mae_deg_without_conversion": 81.76570471693455
+    }
+  },
+  "convention": "Published dir is converted as if 0 degrees points along +y and angles increase clockwise. That convention is inferred.",
+  "decision": "Model features still come from x/y. A poor match is reported, not used as a reason to skip the comparison."
+}

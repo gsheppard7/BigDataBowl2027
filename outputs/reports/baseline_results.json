@@ -1,0 +1,159 @@
+{
+  "drill_name": "DAGGER_ROUTE_LEFT",
+  "targets": [
+    {
+      "target": "nfl_peak_braking",
+      "n": 29,
+      "minimum_plays": 5,
+      "status": "fit",
+      "scores": {
+        "mean": {
+          "mae": 0.539300136056867,
+          "mae_change_vs_previous": null
+        },
+        "forty": {
+          "mae": 0.6076018225984184,
+          "mae_change_vs_previous": 0.06830168654155144
+        },
+        "movement": {
+          "mae": 0.8174711203924258,
+          "mae_change_vs_previous": 0.20986929779400731
+        }
+      },
+      "movement_vs_forty": {
+        "mean_paired_change": 0.20986929779400718,
+        "low": 0.10138607218391608,
+        "high": 0.3236488003971221
+      },
+      "beats_forty": false,
+      "holdout": {
+        "draft_year": 2025,
+        "n_train": 24,
+        "n_test": 5,
+        "note": "Secondary check. This class has less NFL exposure than earlier classes.",
+        "status": "too_few_receivers"
+      },
+      "draft_comparator": {
+        "n": 27,
+        "scores": {
+          "forty": {
+            "mae": 0.5591044768245639,
+            "mae_change_vs_previous": null
+          },
+          "forty_plus_draft": {
+            "mae": 0.6043963324423406,
+            "mae_change_vs_previous": 0.04529185561777671
+          }
+        },
+        "note": "Draft round is post-draft information. It is not a Combine feature."
+      }
+    },
+    {
+      "target": "nfl_speed_retention",
+      "n": 29,
+      "minimum_plays": 5,
+      "status": "fit",
+      "scores": {
+        "mean": {
+          "mae": 0.9850186625456044,
+          "mae_change_vs_previous": null
+        },
+        "forty": {
+          "mae": 1.0471587863720515,
+          "mae_change_vs_previous": 0.06214012382644707
+        },
+        "movement": {
+          "mae": 1.6218438133152264,
+          "mae_change_vs_previous": 0.5746850269431749
+        }
+      },
+      "movement_vs_forty": {
+        "mean_paired_change": 0.5746850269431751,
+        "low": 0.20952687301976072,
+        "high": 0.9245445500748984
+      },
+      "beats_forty": false,
+      "holdout": {
+        "draft_year": 2025,
+        "n_train": 24,
+        "n_test": 5,
+        "note": "Secondary check. This class has less NFL exposure than earlier classes.",
+        "status": "too_few_receivers"
+      },
+      "draft_comparator": {
+        "n": 27,
+        "scores": {
+          "forty": {
+            "mae": 1.3809666863906955,
+            "mae_change_vs_previous": null
+          },
+          "forty_plus_draft": {
+            "mae": 1.5850816340343574,
+            "mae_change_vs_previous": 0.2041149476436619
+          }
+        },
+        "note": "Draft round is post-draft information. It is not a Combine feature."
+      }
+    },
+    {
+      "target": "nfl_separation",
+      "n": 59,
+      "minimum_plays": 5,
+      "status": "fit",
+      "scores": {
+        "mean": {
+          "mae": 0.34368687096971606,
+          "mae_change_vs_previous": null
+        },
+        "forty": {
+          "mae": 0.358414787459058,
+          "mae_change_vs_previous": 0.014727916489341963
+        },
+        "movement": {
+          "mae": 0.42127942278215447,
+          "mae_change_vs_previous": 0.06286463532309644
+        }
+      },
+      "movement_vs_forty": {
+        "mean_paired_change": 0.0628646353230964,
+        "low": 0.026127220814943623,
+        "high": 0.10410413405237674
+      },
+      "beats_forty": false,
+      "holdout": {
+        "draft_year": 2025,
+        "n_train": 45,
+        "n_test": 14,
+        "note": "Secondary check. This class has less NFL exposure than earlier classes.",
+        "status": "fit",
+        "scores": {
+          "mean": {
+            "mae": 0.5556297602115042
+          },
+          "forty": {
+            "mae": 0.5487786321408471
+          },
+          "movement": {
+            "mae": 0.5536777198307539
+          }
+        }
+      },
+      "draft_comparator": {
+        "n": 54,
+        "scores": {
+          "forty": {
+            "mae": 0.38818943035152653,
+            "mae_change_vs_previous": null
+          },
+          "forty_plus_draft": {
+            "mae": 0.38324002440074906,
+            "mae_change_vs_previous": -0.004949405950777475
+          }
+        },
+        "note": "Draft round is post-draft information. It is not a Combine feature."
+      }
+    }
+  ],
+  "alpha": 1.0,
+  "n_splits": 5
+}

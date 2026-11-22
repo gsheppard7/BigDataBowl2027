@@ -2,7 +2,7 @@
 
 RouteDNA asks whether a wide receiver's Combine route-movement traits — braking, speed retention, curvature, and reacceleration — predict the same receiver's NFL route-family movement and performance, above the usual Combine measurements.
 
-This repository is the Phase 0 and Phase 1 foundation: a local Python package, read-only ingestion, an observed data dictionary, a wide-receiver feasibility audit, tested movement primitives, and one interactive Combine trajectory plot. It does not train a model.
+This repository is the research codebase for RouteDNA. Phase 1 built the data dictionary, the receiver audit, and tested movement math. The next phase segments route breaks and fits the simple player-level baselines in `docs/research_plan.md`. It does not train a neural net.
 
 The competition is the [NFL Big Data Bowl 2027](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027). Official column names are whatever is in your local CSVs. `config/column_mappings.yaml` is a checklist the profiler re-reads; it is not a license to invent fields.
 
@@ -55,6 +55,10 @@ uv run python scripts/check_tracked_data.py
 uv run python scripts/profile_data.py --full
 uv run python scripts/wr_audit.py
 uv run python scripts/visualize_attempt.py
+uv run python scripts/compare_sensors.py
+uv run python scripts/segment_routes.py
+uv run python scripts/choose_drill.py
+uv run python scripts/fit_baselines.py
 uv run python scripts/convert_to_parquet.py
 uv run pytest
 uv run ruff check src tests scripts
@@ -81,6 +85,10 @@ The default attempt is deterministic: the lowest `nfl_id` among wide receivers o
 | `profile_data.py` | `docs/data_dictionary.md`, `docs/data_quality.md`, `data/metadata/schema_profile.json`, `outputs/reports/data_audit.json` |
 | `wr_audit.py` | `outputs/reports/wr_feasibility.md`, `outputs/reports/wr_feasibility.json`, `docs/next_steps.md` |
 | `visualize_attempt.py` | `outputs/figures/combine_attempt.html` or `synthetic_attempt.html` |
+| `compare_sensors.py` | `outputs/reports/sensor_qc.md` |
+| `segment_routes.py` | `data/processed/phase_attempts.parquet`, `data/processed/phase_plays.parquet`, phase overlays in `outputs/figures/` |
+| `choose_drill.py` | `outputs/reports/drill_choice.md` |
+| `fit_baselines.py` | `outputs/reports/baseline_results.md`, `data/processed/player_model_table.parquet` |
 
 `docs/data_dictionary_template.md` is the original unverified checklist. The generated dictionary replaces it as the working description of this download.
 
@@ -90,9 +98,9 @@ Notebooks `notebooks/01_data_inventory.ipynb` and `notebooks/02_wr_drill_and_out
 
 `pytest` uses synthetic fixtures and does not read the game-tracking files. One test compares local headers to `config/column_mappings.yaml` when `data/raw/` is populated. Kinematics tests cover straight, accelerating, braking, turning, repeated-timestamp, and smoothed paths.
 
-## What is not in this phase
+## What is still later
 
-No route-phase segmentation, no held-out model, no neural net, and no dashboard. The evaluation rules for a later model are in `docs/research_plan.md`. The feasibility decision from the current download is in `docs/next_steps.md` after you run the audit.
+No neural net and no competition writeup. The simple baselines stop if the drill-choice memo says no drill has a stable break. A null held-out result is a finished result.
 
 ## What must stay out of git
 
