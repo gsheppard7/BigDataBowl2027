@@ -1,11 +1,3 @@
-<!--
-Delete this comment before pasting into the Kaggle Writeup editor.
-Format: one Kaggle Writeup in Markdown, plus a public notebook attached.
-Cap: 2,000 words and fewer than 10 tables or figures.
-This draft: 1,713 words, 2 tables, 2 figures.
-Most code stays in the notebook. Do not upload raw tracking or prospect names.
--->
-
 # A Combine go does not beat the forty
 
 ## The question a scout can use
