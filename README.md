@@ -59,6 +59,8 @@ uv run python scripts/compare_sensors.py
 uv run python scripts/segment_routes.py
 uv run python scripts/choose_drill.py
 uv run python scripts/fit_baselines.py
+uv run python scripts/diagnose_null.py
+uv run python scripts/match_routes.py
 uv run python scripts/convert_to_parquet.py
 uv run pytest
 uv run ruff check src tests scripts
@@ -76,6 +78,17 @@ uv run python scripts/visualize_attempt.py --synthetic
 
 The default attempt is deterministic: the lowest `nfl_id` among wide receivers on that drill, then the lowest attempt and `event_id`. Open `outputs/figures/combine_attempt.html` in a browser. The HTML is gitignored because it contains coordinates.
 
+## Local viewer
+
+A small Streamlit app browses the same reports, saved figures, docs, and Combine attempts in a browser:
+
+```bash
+uv sync --extra ui
+uv run streamlit run scripts/view_outputs.py
+```
+
+Then open the URL Streamlit prints (usually http://localhost:8501). Start with **Player**: pick a receiver by name, a Combine drill or an NFL POST/GO play, and see the path plus the four movement traits and their cohort percentiles. That view is not a single skill grade. The other sections are Overview, Reports, Figures, Attempt plot, and Docs.
+
 `convert_to_parquet.py` writes `data/processed/*.parquet`. Game-tracking Parquet files add `tracking_season` from the file name. That column is not in the CSV.
 
 ## What the scripts write
@@ -89,6 +102,8 @@ The default attempt is deterministic: the lowest `nfl_id` among wide receivers o
 | `segment_routes.py` | `data/processed/phase_attempts.parquet`, `data/processed/phase_plays.parquet`, phase overlays in `outputs/figures/` |
 | `choose_drill.py` | `outputs/reports/drill_choice.md` |
 | `fit_baselines.py` | `outputs/reports/baseline_results.md`, `data/processed/player_model_table.parquet` |
+| `diagnose_null.py` | `outputs/reports/null_diagnosis.md` |
+| `match_routes.py` | `outputs/reports/matched_go.md`, `data/processed/phase_attempts_go.parquet` |
 
 `docs/data_dictionary_template.md` is the original unverified checklist. The generated dictionary replaces it as the working description of this download.
 

@@ -1,0 +1,248 @@
+{
+  "drill_name": "GO_ROUTE_RIGHT",
+  "route": "GO",
+  "combine_attempts": 104,
+  "combine_receivers": 97,
+  "combine_stable_receivers": 1,
+  "geometry": {
+    "snap_to_pass_forward": {
+      "GO": {
+        "n": 5997,
+        "downfield_median": 11.0,
+        "lateral_max_median": 3.6500000000000004,
+        "lateral_max_p90": 9.950000000000003,
+        "share_lateral_over_5yd": 0.3506753376688344
+      },
+      "POST": {
+        "n": 3102,
+        "downfield_median": 14.079999999999998,
+        "lateral_max_median": 2.4750000000000014,
+        "lateral_max_p90": 7.449,
+        "share_lateral_over_5yd": 0.2059961315280464
+      }
+    },
+    "snap_to_pass_arrived": {
+      "GO": {
+        "n": 4471,
+        "downfield_median": 16.689999999999998,
+        "lateral_max_median": 5.219999999999999,
+        "lateral_max_p90": 12.68,
+        "share_lateral_over_5yd": 0.5258331469469917
+      },
+      "POST": {
+        "n": 2316,
+        "downfield_median": 18.644999999999996,
+        "lateral_max_median": 4.520000000000002,
+        "lateral_max_p90": 11.275,
+        "share_lateral_over_5yd": 0.442573402417962
+      }
+    }
+  },
+  "primary_require_stable": false,
+  "primary": {
+    "drill_name": "GO_ROUTE_RIGHT",
+    "targets": [
+      {
+        "target": "nfl_peak_braking",
+        "n": 51,
+        "minimum_plays": 5,
+        "status": "fit",
+        "scores": {
+          "mean": {
+            "mae": 0.35019275225388685,
+            "mae_change_vs_previous": null
+          },
+          "forty": {
+            "mae": 0.3791554137244414,
+            "mae_change_vs_previous": 0.02896266147055454
+          },
+          "movement": {
+            "mae": 0.4989106393297329,
+            "mae_change_vs_previous": 0.1197552256052915
+          }
+        },
+        "movement_vs_forty": {
+          "mean_paired_change": 0.11975522560529146,
+          "low": 0.0191592658959685,
+          "high": 0.24210659865079334
+        },
+        "beats_forty": false,
+        "holdout": {
+          "draft_year": 2025,
+          "n_train": 39,
+          "n_test": 12,
+          "note": "Secondary check. This class has less NFL exposure than earlier classes.",
+          "status": "fit",
+          "scores": {
+            "mean": {
+              "mae": 0.6608256517752742
+            },
+            "forty": {
+              "mae": 0.6694747862551064
+            },
+            "movement": {
+              "mae": 0.7047021042805303
+            }
+          }
+        },
+        "draft_comparator": {
+          "n": 44,
+          "scores": {
+            "forty": {
+              "mae": 0.37594053193331944,
+              "mae_change_vs_previous": null
+            },
+            "forty_plus_draft": {
+              "mae": 0.3805992837550637,
+              "mae_change_vs_previous": 0.004658751821744245
+            }
+          },
+          "note": "Draft round is post-draft information. It is not a Combine feature."
+        }
+      },
+      {
+        "target": "nfl_speed_retention",
+        "n": 51,
+        "minimum_plays": 5,
+        "status": "fit",
+        "scores": {
+          "mean": {
+            "mae": 1.5116810449472178,
+            "mae_change_vs_previous": null
+          },
+          "forty": {
+            "mae": 1.5626622456674764,
+            "mae_change_vs_previous": 0.05098120072025858
+          },
+          "movement": {
+            "mae": 1.7942648575848306,
+            "mae_change_vs_previous": 0.2316026119173542
+          }
+        },
+        "movement_vs_forty": {
+          "mean_paired_change": 0.2316026119173544,
+          "low": 0.002796046121165079,
+          "high": 0.5074475221727274
+        },
+        "beats_forty": false,
+        "holdout": {
+          "draft_year": 2025,
+          "n_train": 39,
+          "n_test": 12,
+          "note": "Secondary check. This class has less NFL exposure than earlier classes.",
+          "status": "fit",
+          "scores": {
+            "mean": {
+              "mae": 1.8444441426167268
+            },
+            "forty": {
+              "mae": 1.9125905545700717
+            },
+            "movement": {
+              "mae": 1.9743338201425258
+            }
+          }
+        },
+        "draft_comparator": {
+          "n": 44,
+          "scores": {
+            "forty": {
+              "mae": 1.3597723861495914,
+              "mae_change_vs_previous": null
+            },
+            "forty_plus_draft": {
+              "mae": 1.3771162182484076,
+              "mae_change_vs_previous": 0.01734383209881618
+            }
+          },
+          "note": "Draft round is post-draft information. It is not a Combine feature."
+        }
+      },
+      {
+        "target": "nfl_separation",
+        "n": 51,
+        "minimum_plays": 5,
+        "status": "fit",
+        "scores": {
+          "mean": {
+            "mae": 0.323493621284078,
+            "mae_change_vs_previous": null
+          },
+          "forty": {
+            "mae": 0.3308520210919423,
+            "mae_change_vs_previous": 0.007358399807864291
+          },
+          "movement": {
+            "mae": 0.35575426143718597,
+            "mae_change_vs_previous": 0.024902240345243687
+          }
+        },
+        "movement_vs_forty": {
+          "mean_paired_change": 0.02490224034524369,
+          "low": -0.027234448860689025,
+          "high": 0.07085940059883522
+        },
+        "beats_forty": false,
+        "holdout": {
+          "draft_year": 2025,
+          "n_train": 39,
+          "n_test": 12,
+          "note": "Secondary check. This class has less NFL exposure than earlier classes.",
+          "status": "fit",
+          "scores": {
+            "mean": {
+              "mae": 0.377130293187699
+            },
+            "forty": {
+              "mae": 0.3652761144730385
+            },
+            "movement": {
+              "mae": 0.38512740620424607
+            }
+          }
+        },
+        "draft_comparator": {
+          "n": 44,
+          "scores": {
+            "forty": {
+              "mae": 0.30339130331924385,
+              "mae_change_vs_previous": null
+            },
+            "forty_plus_draft": {
+              "mae": 0.2756573552080889,
+              "mae_change_vs_previous": -0.027733948111154982
+            }
+          },
+          "note": "Draft round is post-draft information. It is not a Combine feature."
+        }
+      }
+    ],
+    "alpha": 1.0,
+    "n_splits": 5
+  },
+  "stable_break_rule": {
+    "drill_name": "GO_ROUTE_RIGHT",
+    "targets": [
+      {
+        "target": "nfl_peak_braking",
+        "n": 1,
+        "minimum_plays": 5,
+        "status": "too_few_receivers"
+      },
+      {
+        "target": "nfl_speed_retention",
+        "n": 1,
+        "minimum_plays": 5,
+        "status": "too_few_receivers"
+      },
+      {
+        "target": "nfl_separation",
+        "n": 1,
+        "minimum_plays": 5,
+        "status": "too_few_receivers"
+      }
+    ],
+    "alpha": 1.0,
+    "n_splits": 5
+  }
+}

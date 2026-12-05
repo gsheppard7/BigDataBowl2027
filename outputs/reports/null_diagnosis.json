@@ -1,0 +1,120 @@
+{
+  "coverage": {
+    "receivers": 106,
+    "combine_movement_and_forty": 91,
+    "nfl_peak_braking": 64,
+    "nfl_speed_retention": 62,
+    "nfl_separation": 80,
+    "both_movement_targets_and_features": 29,
+    "separation_and_features": 59,
+    "by_draft_year": [
+      {
+        "draft_year": 2023,
+        "receivers": 38,
+        "median_movement_plays": 8.5,
+        "median_separation_plays": 63.0
+      },
+      {
+        "draft_year": 2024,
+        "receivers": 31,
+        "median_movement_plays": 5.0,
+        "median_separation_plays": 25.0
+      },
+      {
+        "draft_year": 2025,
+        "receivers": 37,
+        "median_movement_plays": 4.0,
+        "median_separation_plays": 18.0
+      }
+    ]
+  },
+  "repeatability": {
+    "drill_name": "DAGGER_ROUTE_LEFT",
+    "receivers": 106,
+    "median_attempts": 1.0,
+    "receivers_with_two_or_more_attempts": 8,
+    "stable_receivers": 100,
+    "stable_receivers_with_two_or_more": 6,
+    "within_player_sd": [
+      {
+        "trait": "approach_speed",
+        "players": 6,
+        "median_within_player_sd": 0.23498364225228285
+      },
+      {
+        "trait": "peak_braking",
+        "players": 6,
+        "median_within_player_sd": 0.45522699106902476
+      },
+      {
+        "trait": "speed_retention",
+        "players": 5,
+        "median_within_player_sd": 0.054186928609542766
+      },
+      {
+        "trait": "heading_change",
+        "players": 6,
+        "median_within_player_sd": 0.03726117497724879
+      }
+    ]
+  },
+  "distributions": {
+    "DAGGER_ROUTE_LEFT": {
+      "n": 106,
+      "receivers": 100,
+      "approach_speed": 6.760251859536828,
+      "peak_braking": -1.1976735741122695,
+      "speed_retention": 1.087841201723653,
+      "heading_change": 0.40088676197494744
+    },
+    "POST": {
+      "n": 423,
+      "receivers": 64,
+      "approach_speed": 4.883068646909596,
+      "peak_braking": -0.42469830768596684,
+      "speed_retention": 1.3928787235829745,
+      "heading_change": 0.4248554436546689
+    },
+    "GO": {
+      "n": 777,
+      "receivers": 66,
+      "approach_speed": 2.2244288930480116,
+      "peak_braking": 1.0759918228549983,
+      "speed_retention": 3.690716183967753,
+      "heading_change": 0.4313943943256256
+    }
+  },
+  "sensor": {
+    "DAGGER_ROUTE_LEFT": {
+      "share_disagree": 1.0,
+      "share_speed_disagree": 0.0,
+      "share_path_disagree": 1.0,
+      "share_heading_disagree": 0.0,
+      "median_speed_mae": 0.05228577810616386,
+      "median_path_relative_error": 0.36450047914087225,
+      "median_heading_mae_deg": 0.5175297168651367
+    },
+    "nfl_POST": {
+      "share_disagree": 0.0,
+      "share_speed_disagree": 0.0,
+      "share_path_disagree": 0.0,
+      "share_heading_disagree": 0.0,
+      "median_speed_mae": 0.03345392713821127,
+      "median_path_relative_error": 0.0006779582622697258,
+      "median_heading_mae_deg": 0.3638692644558918
+    },
+    "nfl_GO": {
+      "share_disagree": 0.0,
+      "share_speed_disagree": 0.0,
+      "share_path_disagree": 0.0,
+      "share_heading_disagree": 0.0,
+      "median_speed_mae": 0.0365003774108712,
+      "median_path_relative_error": 0.0008778783687340434,
+      "median_heading_mae_deg": 0.37830865236585154
+    }
+  },
+  "sensitivity": {
+    "decision": "skip",
+    "reason": "No eligible alternate drill is at least 0.15 closer to POST than DAGGER_ROUTE_LEFT. Speed and heading sensor checks are not the disagreement, and path length is not a model feature, so no sensitivity model was fit."
+  }
+}

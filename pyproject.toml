@@ -20,11 +20,17 @@ dev = [
     "pytest>=8.3",
     "ruff>=0.8",
 ]
+ui = [
+    "streamlit>=1.40",
+]
 
 [dependency-groups]
 dev = [
     "pytest>=8.3",
     "ruff>=0.8",
+]
+ui = [
+    "streamlit>=1.40",
 ]
 
 [build-system]

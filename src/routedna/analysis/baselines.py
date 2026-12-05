@@ -163,9 +163,17 @@ def build_player_table(
     receivers: pl.DataFrame,
     drill: str,
     breaking_route: str,
+    *,
+    require_stable: bool = True,
 ) -> pl.DataFrame:
-    """One row per receiver. Combine columns are predictors. NFL columns are outcomes."""
-    drill_rows = attempts.filter((pl.col("drill_name") == drill) & pl.col("stable"))
+    """One row per receiver. Combine columns are predictors. NFL columns are outcomes.
+
+    ``require_stable`` keeps only traces whose heading change clears the break rule.
+    A straight route should pass False, because that rule drops the reps that stayed straight.
+    """
+    drill_rows = attempts.filter(pl.col("drill_name") == drill)
+    if require_stable:
+        drill_rows = drill_rows.filter(pl.col("stable"))
     combine = drill_rows.group_by("nfl_id").agg(
         pl.col("approach_speed").median(),
         pl.col("peak_braking").median(),
@@ -174,14 +182,14 @@ def build_player_table(
         pl.col("censored_exit").mean().alias("share_censored_exit"),
     )
     post = plays.filter((pl.col("route_ran") == breaking_route) & ~pl.col("nullified"))
-    movement = (
-        post.filter(pl.col("stable"))
-        .group_by("nfl_id")
-        .agg(
-            pl.col("peak_braking").median().alias("nfl_peak_braking"),
-            pl.col("speed_retention").median().alias("nfl_speed_retention"),
-            pl.len().alias("n_movement_plays"),
-        )
+    if require_stable:
+        movement_rows = post.filter(pl.col("stable"))
+    else:
+        movement_rows = post.filter(pl.col("heading_change").is_not_null())
+    movement = movement_rows.group_by("nfl_id").agg(
+        pl.col("peak_braking").median().alias("nfl_peak_braking"),
+        pl.col("speed_retention").median().alias("nfl_speed_retention"),
+        pl.len().alias("n_movement_plays"),
     )
     separation = (
         post.filter(pl.col("separation_at_pass_forward").is_not_null())

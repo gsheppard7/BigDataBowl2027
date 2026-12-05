@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import polars as pl
 
-from routedna.analysis.baselines import iter_group_folds
+from routedna.analysis.baselines import build_player_table, iter_group_folds
 from routedna.analysis.drill_choice import choose_drill
 
 
@@ -51,3 +51,42 @@ def test_choice_prefers_the_drill_closer_to_post() -> None:
     choice = choose_drill(attempts, plays, experiment)
     assert choice["status"] == "chosen"
     assert choice["drill_name"] == "CLOSE"
+
+
+def test_straight_route_keeps_a_trace_under_the_break_rule() -> None:
+    attempts = pl.DataFrame(
+        {
+            "nfl_id": [1],
+            "drill_name": ["GO_ROUTE_RIGHT"],
+            "stable": [False],
+            "approach_speed": [8.0],
+            "peak_braking": [-0.2],
+            "speed_retention": [1.1],
+            "heading_change": [0.1],
+            "censored_exit": [False],
+        }
+    )
+    plays = pl.DataFrame(
+        {
+            "nfl_id": [1],
+            "route_ran": ["GO"],
+            "stable": [False],
+            "nullified": [False],
+            "heading_change": [0.1],
+            "peak_braking": [-0.1],
+            "speed_retention": [1.2],
+            "separation_at_pass_forward": [2.0],
+        }
+    )
+    receivers = pl.DataFrame({"nfl_id": [1], "draft_year": [2024], "draft_round": [1]})
+    measurements = pl.DataFrame({"nfl_id": [1], "forty": [4.4], "ten_yd_split": [1.5]})
+    kept = build_player_table(
+        attempts, plays, measurements, receivers, "GO_ROUTE_RIGHT", "GO", require_stable=False
+    )
+    dropped = build_player_table(
+        attempts, plays, measurements, receivers, "GO_ROUTE_RIGHT", "GO", require_stable=True
+    )
+    assert kept["approach_speed"][0] == 8.0
+    assert kept["n_movement_plays"][0] == 1
+    assert dropped["approach_speed"][0] is None
+    assert dropped["n_movement_plays"][0] is None
